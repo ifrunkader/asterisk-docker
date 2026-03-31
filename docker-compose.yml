@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  asterisk:
+    build: .
+    container_name: asterisk
+    restart: unless-stopped
+
+    # IMPORTANT for SIP
+    network_mode: host
+
+    volumes:
+      - ./config/pjsip.conf:/etc/asterisk/pjsip.conf
+      - ./config/extensions.conf:/etc/asterisk/extensions.conf
+      - ./sounds:/var/lib/asterisk/sounds/custom
+
+    tty: true
