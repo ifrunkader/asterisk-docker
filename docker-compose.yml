@@ -1,16 +1,22 @@
-version: "3.9"
-
 services:
   asterisk:
     image: andrius/asterisk:latest
     container_name: asterisk
-    restart: unless-stopped
 
-    network_mode: "host"
+    ports:
+      - "5060:5060/udp"
+      - "10000-10100:10000-10100/udp"
 
     volumes:
       - ./config/pjsip.conf:/etc/asterisk/pjsip.conf
       - ./config/extensions.conf:/etc/asterisk/extensions.conf
       - ./sounds:/var/lib/asterisk/sounds/custom
 
+    networks:
+      - voip-net
+
     tty: true
+
+networks:
+  voip-net:
+    driver: bridge
